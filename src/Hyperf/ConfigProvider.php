@@ -13,6 +13,7 @@ namespace Erikwang2013\Hashids\Hyperf;
 use Erikwang2013\Hashids\HashidsFactory;
 use Erikwang2013\Hashids\HashidsManager;
 use Hashids\Hashids as HashidsClient;
+use Psr\Container\ContainerInterface;
 
 final class ConfigProvider
 {
@@ -26,9 +27,12 @@ final class ConfigProvider
                 // 字符串键：'hashids' 与另外三个框架保持一致，
                 // 'hashids.factory' / 'hashids.connection' 对齐 vinkla/hashids 的命名，
                 // 便于从 vinkla 迁移过来、按字符串取用的代码继续工作。
-                'hashids' => HashidsManagerFactory::class,
-                'hashids.factory' => HashidsFactory::class,
-                'hashids.connection' => HashidsClientFactory::class,
+                //
+                // Hyperf 容器按**请求的 id** 缓存实例，两个 id 指向同一个工厂类会各造
+                // 一份；所以别名必须转发到 FQCN，才能与注入的类名拿到同一实例。
+                'hashids' => static fn (ContainerInterface $container): HashidsManager => $container->get(HashidsManager::class),
+                'hashids.factory' => static fn (ContainerInterface $container): HashidsFactory => $container->get(HashidsFactory::class),
+                'hashids.connection' => static fn (ContainerInterface $container): HashidsClient => $container->get(HashidsClient::class),
             ],
             'publish' => [
                 [
