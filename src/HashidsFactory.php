@@ -21,16 +21,31 @@ final class HashidsFactory
      * hashids/hashids which provides clear exception messages.
      *
      * @param array{salt?: string, length?: int, alphabet?: string} $config
+     *
+     * @throws \InvalidArgumentException when a config value is an array or object
      */
     public function make(array $config): Hashids
     {
-        $salt = (string) ($config['salt'] ?? '');
-        $length = (int) ($config['length'] ?? 0);
+        $salt = $config['salt'] ?? '';
+        $length = $config['length'] ?? 0;
+        $alphabet = $config['alphabet'] ?? '';
 
-        if (isset($config['alphabet']) && $config['alphabet'] !== '') {
-            return new Hashids($salt, $length, (string) $config['alphabet']);
+        // Non-scalar values would otherwise be coerced with a PHP warning
+        // (array salt silently becomes the literal string "Array").
+        foreach (['salt' => $salt, 'length' => $length, 'alphabet' => $alphabet] as $name => $value) {
+            if ($value !== null && !is_scalar($value)) {
+                throw new \InvalidArgumentException(sprintf(
+                    'Hashids config "%s" must be a scalar or null, got %s.',
+                    $name,
+                    get_debug_type($value)
+                ));
+            }
         }
 
-        return new Hashids($salt, $length);
+        if ($alphabet !== '' && $alphabet !== null) {
+            return new Hashids((string) $salt, (int) $length, (string) $alphabet);
+        }
+
+        return new Hashids((string) $salt, (int) $length);
     }
 }

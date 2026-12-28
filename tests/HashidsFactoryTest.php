@@ -109,6 +109,23 @@ final class HashidsFactoryTest extends TestCase
         (new HashidsFactory())->make(['salt' => 's', 'length' => 0, 'alphabet' => 123456789]);
     }
 
+    public function test_make_rejects_non_scalar_config_values(): void
+    {
+        $factory = new HashidsFactory();
+
+        foreach (['salt', 'length', 'alphabet'] as $key) {
+            foreach ([['array'], new \stdClass()] as $badValue) {
+                try {
+                    $factory->make(['salt' => 's', 'length' => 4, $key => $badValue]);
+                    self::fail("Expected InvalidArgumentException for non-scalar $key");
+                } catch (\InvalidArgumentException $e) {
+                    self::assertStringContainsString('"' . $key . '"', $e->getMessage());
+                    self::assertStringContainsString('must be a scalar or null', $e->getMessage());
+                }
+            }
+        }
+    }
+
     public function test_same_config_produces_deterministic_hashes(): void
     {
         $factory = new HashidsFactory();
