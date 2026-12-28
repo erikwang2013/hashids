@@ -50,7 +50,7 @@ final class HashidsManager
 
         if (!isset($this->connections[$name])) {
             $connections = $this->config['connections'] ?? [];
-            if (!isset($connections[$name]) || !is_array($connections[$name])) {
+            if (!is_array($connections) || !isset($connections[$name]) || !is_array($connections[$name])) {
                 throw new InvalidArgumentException(sprintf('Hashids connection [%s] is not configured.', $name));
             }
 
