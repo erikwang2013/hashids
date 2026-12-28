@@ -10,7 +10,7 @@
 
 حوِّل معرّفات قاعدة البيانات التلقائية إلى نصوص قصيرة يتعذّر تخمينها، **بواجهة API واحدة تعمل في الوقت نفسه على Laravel وWebman وThinkPHP وHyperf وYii 2 وYii 3**.
 
-يعتمد في الأساس على [`hashids/hashids`](https://github.com/vinkla/hashids) v5؛ وتتوافق تهيئته وطريقة استخدامه مع [**vinkla/hashids**](https://github.com/vinkla/laravel-hashids) (اتصالات متعددة، الاتصال الافتراضي، `HashidsManager` + المصنع)، ما يتيح استبداله بسلاسة.
+يعتمد في الأساس على [`hashids/hashids`](https://github.com/vinkla/hashids) v4.1 / v5؛ وتتوافق تهيئته وطريقة استخدامه مع [**vinkla/hashids**](https://github.com/vinkla/laravel-hashids) (اتصالات متعددة، الاتصال الافتراضي، `HashidsManager` + المصنع)، ما يتيح استبداله بسلاسة.
 
 ## وصف المشروع
 

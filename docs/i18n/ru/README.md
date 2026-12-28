@@ -10,7 +10,7 @@
 
 Замените автоинкрементные ID из базы на короткие, непредсказуемые строки — **один и тот же API работает в Laravel, Webman, ThinkPHP, Hyperf, Yii 2 и Yii 3**.
 
-В основе — [`hashids/hashids`](https://github.com/vinkla/hashids) v5; конфигурация и приёмы работы повторяют [**vinkla/hashids**](https://github.com/vinkla/laravel-hashids) (несколько соединений, соединение по умолчанию, `HashidsManager` + фабрика), поэтому переход проходит гладко.
+В основе — [`hashids/hashids`](https://github.com/vinkla/hashids) v4.1 / v5; конфигурация и приёмы работы повторяют [**vinkla/hashids**](https://github.com/vinkla/laravel-hashids) (несколько соединений, соединение по умолчанию, `HashidsManager` + фабрика), поэтому переход проходит гладко.
 
 ## Описание проекта
 

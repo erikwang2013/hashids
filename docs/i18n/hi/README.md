@@ -10,7 +10,7 @@
 
 डेटाबेस के ऑटो-इंक्रीमेंट ID को छोटे, अनुमान-रहित स्ट्रिंग में बदलें — **एक ही API Laravel, Webman, ThinkPHP, Hyperf, Yii 2 और Yii 3 पर एक साथ चलती है**।
 
-अंदर से [`hashids/hashids`](https://github.com/vinkla/hashids) v5 पर निर्भर; कॉन्फ़िगरेशन और उपयोग [**vinkla/hashids**](https://github.com/vinkla/laravel-hashids) के अनुरूप (मल्टी-कनेक्शन, डिफ़ॉल्ट कनेक्शन, `HashidsManager` + फ़ैक्टरी), इसलिए सहज प्रतिस्थापन संभव है।
+अंदर से [`hashids/hashids`](https://github.com/vinkla/hashids) v4.1 / v5 पर निर्भर; कॉन्फ़िगरेशन और उपयोग [**vinkla/hashids**](https://github.com/vinkla/laravel-hashids) के अनुरूप (मल्टी-कनेक्शन, डिफ़ॉल्ट कनेक्शन, `HashidsManager` + फ़ैक्टरी), इसलिए सहज प्रतिस्थापन संभव है।
 
 ## परियोजना परिचय
 

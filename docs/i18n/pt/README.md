@@ -10,7 +10,7 @@
 
 Troque os IDs auto-incrementais do banco por strings curtas e impossíveis de adivinhar, **com uma única API rodando em Laravel, Webman, ThinkPHP, Hyperf, Yii 2 e Yii 3 ao mesmo tempo**.
 
-Baseado em [`hashids/hashids`](https://github.com/vinkla/hashids) v5; a configuração e o uso seguem [**vinkla/hashids**](https://github.com/vinkla/laravel-hashids) (múltiplas conexões, conexão padrão, `HashidsManager` + factory), permitindo substituição direta.
+Baseado em [`hashids/hashids`](https://github.com/vinkla/hashids) v4.1 / v5; a configuração e o uso seguem [**vinkla/hashids**](https://github.com/vinkla/laravel-hashids) (múltiplas conexões, conexão padrão, `HashidsManager` + factory), permitindo substituição direta.
 
 ## Sobre o projeto
 
