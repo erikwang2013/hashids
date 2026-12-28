@@ -41,6 +41,11 @@ jobs:
           coverage: none
           tools: composer:v2
 
+      # Composer 2.10+ 默认拦截命中安全公告的依赖；PHP 8.0/8.1 矩阵必须装
+      # Laravel 9/10（传递依赖 nesbot/carbon 2.x 带公告），仅测试环境关闭拦截。
+      - name: Allow test dependencies blocked by advisory policy
+        run: composer config --global policy.advisories.block false || true
+
       - name: Validate composer.json
         run: composer validate --strict --no-interaction
 
@@ -167,6 +172,11 @@ jobs:
           php-version: '8.0'
           coverage: none
           tools: composer:v2
+
+      # Composer 2.10+ 默认拦截命中安全公告的依赖；PHP 8.0/8.1 矩阵必须装
+      # Laravel 9/10（传递依赖 nesbot/carbon 2.x 带公告），仅测试环境关闭拦截。
+      - name: Allow test dependencies blocked by advisory policy
+        run: composer config --global policy.advisories.block false || true
 
       - name: Install lowest dependencies
         run: composer update --prefer-lowest --prefer-stable --prefer-dist --no-progress --no-interaction
