@@ -243,7 +243,7 @@ Se o `composer.json` do projeto já tiver os hooks `support\Plugin::install` / `
 
 - `config/plugin/erikwang2013/hashids/app.php`: a chave `enable`.
 - `config/plugin/erikwang2013/hashids/bootstrap.php`: registra `Erikwang2013\Hashids\Webman\Bootstrap`.
-- `config/hashids.php`: configuração multi-conexão (gravada na primeira instalação ou quando você confirma a sobrescrita).
+- `config/hashids.php`: configuração multi-conexão (gravada na primeira instalação somente se o arquivo não existir; uma configuração existente nunca é sobrescrita).
 
 Se a cópia automática não for executada, copie manualmente do pacote a configuração de exemplo nos caminhos acima.
 

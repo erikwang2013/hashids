@@ -243,7 +243,7 @@ Jika `composer.json` proyek sudah memiliki hook `support\Plugin::install` / `upd
 
 - `config/plugin/erikwang2013/hashids/app.php`: sakelar `enable`.
 - `config/plugin/erikwang2013/hashids/bootstrap.php`: mendaftarkan `Erikwang2013\Hashids\Webman\Bootstrap`.
-- `config/hashids.php`: konfigurasi multi-koneksi (ditulis saat instalasi pertama atau saat penimpaan dikonfirmasi).
+- `config/hashids.php`: konfigurasi multi-koneksi (ditulis saat instalasi pertama hanya jika berkas belum ada; konfigurasi yang sudah ada tidak pernah ditimpa).
 
 Jika penyalinan otomatis tidak dijalankan, contoh konfigurasi pada path di atas dapat disalin manual dari dalam paket.
 

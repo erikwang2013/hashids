@@ -243,7 +243,7 @@ Sind im `composer.json` des Projekts bereits `support\Plugin::install` / `update
 
 - `config/plugin/erikwang2013/hashids/app.php`: Der `enable`-Schalter.
 - `config/plugin/erikwang2013/hashids/bootstrap.php`: Registriert `Erikwang2013\Hashids\Webman\Bootstrap`.
-- `config/hashids.php`: Konfiguration mehrerer Verbindungen (wird bei der ersten Installation oder nach bestätigtem Überschreiben geschrieben).
+- `config/hashids.php`: Konfiguration mehrerer Verbindungen (wird nur bei der ersten Installation geschrieben, wenn die Datei noch nicht existiert; eine vorhandene Konfiguration wird nie überschrieben).
 
 Falls das automatische Kopieren nicht ausgeführt wurde, lassen sich die Beispielkonfigurationen unter den genannten Pfaden manuell aus dem Paket kopieren.
 

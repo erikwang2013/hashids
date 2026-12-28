@@ -243,7 +243,7 @@ public function __construct(private Hashids $hashids) {}
 
 - `config/plugin/erikwang2013/hashids/app.php`: переключатель `enable`.
 - `config/plugin/erikwang2013/hashids/bootstrap.php`: регистрирует `Erikwang2013\Hashids\Webman\Bootstrap`.
-- `config/hashids.php`: настройки нескольких соединений (пишется при первой установке или при подтверждённой перезаписи).
+- `config/hashids.php`: настройки нескольких соединений (записывается только при первой установке, если файла ещё нет; существующая конфигурация никогда не перезаписывается).
 
 Если автокопирование не сработало, примеры настроек можно скопировать из пакета вручную по указанным путям.
 

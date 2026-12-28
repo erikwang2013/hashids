@@ -19,6 +19,9 @@ final class HashidsManagerFactory
 {
     public function __invoke(ContainerInterface $container): HashidsManager
     {
-        return new HashidsManager($container->get(ConfigInterface::class)->get('hashids', []), new HashidsFactory());
+        return new HashidsManager(
+            $container->get(ConfigInterface::class)->get('hashids', []),
+            $container->get(HashidsFactory::class)
+        );
     }
 }

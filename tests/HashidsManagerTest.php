@@ -205,6 +205,17 @@ final class HashidsManagerTest extends TestCase
         $manager->connection('main');
     }
 
+    public function test_connection_with_non_array_connections_value_throws_invalid_argument(): void
+    {
+        $manager = new HashidsManager([
+            'default' => 'main',
+            'connections' => new \stdClass(),
+        ], new HashidsFactory());
+
+        $this->expectException(InvalidArgumentException::class);
+        $manager->connection();
+    }
+
     public function test_magic_call_forwards_hex_methods(): void
     {
         $manager = new HashidsManager([

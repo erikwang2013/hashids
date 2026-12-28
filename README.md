@@ -245,7 +245,7 @@ public function __construct(private Hashids $hashids) {}
 
 - `config/plugin/erikwang2013/hashids/app.php`：`enable` 开关。
 - `config/plugin/erikwang2013/hashids/bootstrap.php`：注册 `Erikwang2013\Hashids\Webman\Bootstrap`。
-- `config/hashids.php`：多连接配置（首次安装或确认覆盖时写入）。
+- `config/hashids.php`：多连接配置（首次安装且文件不存在时写入；已有配置不会被覆盖）。
 
 若自动拷贝未执行，可从扩展包内手动复制上述路径的示例配置。
 

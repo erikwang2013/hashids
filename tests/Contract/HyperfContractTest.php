@@ -128,17 +128,24 @@ final class HyperfContractTest extends TestCase
         $container = $this->hyperf_container();
 
         $manager = $container->get(HashidsManager::class);
+        $factory = $container->get(HashidsFactory::class);
+        $client = $container->get(HashidsClient::class);
         self::assertInstanceOf(HashidsManager::class, $manager);
+        self::assertInstanceOf(HashidsFactory::class, $factory);
+        self::assertInstanceOf(HashidsClient::class, $client);
+
+        // Hyperf 容器按请求的 id 缓存实例，别名必须与 FQCN 解析到同一份，
+        // 否则注入 'hashids' 与注入 HashidsManager::class 会拿到两套连接池。
+        self::assertSame($manager, $container->get('hashids'));
+        self::assertSame($factory, $container->get('hashids.factory'));
+        self::assertSame($client, $container->get('hashids.connection'));
+        self::assertSame($factory, $manager->getFactory());
 
         // 配置真的进到了 manager 里：默认连接能取出来且能往返。
         $connection = $manager->connection();
+        self::assertSame($connection, $client);
         self::assertSame([1, 2, 3], $connection->decode($connection->encode(1, 2, 3)));
         self::assertSame('main', $manager->getDefaultConnection());
-
-        // HashidsClientFactory 返回的必须是默认连接本身。
-        $client = $container->get(HashidsClient::class);
-        self::assertInstanceOf(HashidsClient::class, $client);
-        self::assertSame($connection, $client);
         self::assertSame([42], $client->decode($client->encode(42)));
     }
 
@@ -151,12 +158,14 @@ final class HyperfContractTest extends TestCase
 
         $manager = $container->get('hashids');
         self::assertInstanceOf(HashidsManager::class, $manager);
+        self::assertSame($container->get(HashidsManager::class), $manager);
         self::assertSame([7], $manager->connection()->decode($manager->connection()->encode(7)));
 
-        self::assertInstanceOf(HashidsFactory::class, $container->get('hashids.factory'));
+        self::assertSame($container->get(HashidsFactory::class), $container->get('hashids.factory'));
 
         $client = $container->get('hashids.connection');
         self::assertInstanceOf(HashidsClient::class, $client);
+        self::assertSame($container->get(HashidsClient::class), $client);
         self::assertSame([8], $client->decode($client->encode(8)));
     }
 
@@ -168,13 +177,19 @@ final class HyperfContractTest extends TestCase
         $dependencies = (new ConfigProvider())()['dependencies'];
 
         self::assertSame([
-            HashidsFactory::class => HashidsFactory::class,
-            HashidsManager::class => HashidsManagerFactory::class,
-            HashidsClient::class => HashidsClientFactory::class,
-            'hashids' => HashidsManagerFactory::class,
-            'hashids.factory' => HashidsFactory::class,
-            'hashids.connection' => HashidsClientFactory::class,
-        ], $dependencies);
+            HashidsFactory::class,
+            HashidsManager::class,
+            HashidsClient::class,
+            'hashids',
+            'hashids.factory',
+            'hashids.connection',
+        ], array_keys($dependencies));
+        self::assertSame(HashidsFactory::class, $dependencies[HashidsFactory::class]);
+        self::assertSame(HashidsManagerFactory::class, $dependencies[HashidsManager::class]);
+        self::assertSame(HashidsClientFactory::class, $dependencies[HashidsClient::class]);
+        foreach (['hashids', 'hashids.factory', 'hashids.connection'] as $alias) {
+            self::assertIsCallable($dependencies[$alias], sprintf('别名 [%s] 应转发到 FQCN', $alias));
+        }
 
         // 真容器能按这张表把每个键都解析出来（键名写错会在这里炸）。
         $container = $this->hyperf_container();

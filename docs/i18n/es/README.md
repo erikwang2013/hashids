@@ -243,7 +243,7 @@ Si el `composer.json` del proyecto ya tiene los enganches `support\Plugin::insta
 
 - `config/plugin/erikwang2013/hashids/app.php`: el interruptor `enable`.
 - `config/plugin/erikwang2013/hashids/bootstrap.php`: registra `Erikwang2013\Hashids\Webman\Bootstrap`.
-- `config/hashids.php`: configuración multiconexión (se escribe en la primera instalación o cuando se confirma sobrescribir).
+- `config/hashids.php`: configuración multiconexión (se escribe en la primera instalación solo si el archivo no existe; una configuración existente nunca se sobrescribe).
 
 Si la copia automática no se ejecutó, puedes copiar a mano la configuración de ejemplo de esas rutas desde el interior del paquete.
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Erikwang2013\Hashids\Tests\Hyperf;
 
+use Erikwang2013\Hashids\HashidsFactory;
 use Erikwang2013\Hashids\HashidsManager;
 use Erikwang2013\Hashids\Hyperf\HashidsManagerFactory;
 use Hyperf\Contract\ConfigInterface;
@@ -32,10 +33,13 @@ final class HashidsManagerFactoryTest extends TestCase
 
         $container = Mockery::mock(ContainerInterface::class);
         $container->shouldReceive('get')->with(ConfigInterface::class)->andReturn($config);
+        $factory = new HashidsFactory();
+        $container->shouldReceive('get')->with(HashidsFactory::class)->andReturn($factory);
 
         $manager = (new HashidsManagerFactory())($container);
 
         self::assertInstanceOf(HashidsManager::class, $manager);
+        self::assertSame($factory, $manager->getFactory());
         self::assertSame([1, 2, 3], $manager->connection()->decode($manager->connection()->encode(1, 2, 3)));
     }
 
@@ -50,6 +54,7 @@ final class HashidsManagerFactoryTest extends TestCase
 
         $container = Mockery::mock(ContainerInterface::class);
         $container->shouldReceive('get')->with(ConfigInterface::class)->andReturn($config);
+        $container->shouldReceive('get')->with(HashidsFactory::class)->andReturn(new HashidsFactory());
 
         $manager = (new HashidsManagerFactory())($container);
         self::assertInstanceOf(HashidsManager::class, $manager);
@@ -70,6 +75,7 @@ final class HashidsManagerFactoryTest extends TestCase
 
         $container = Mockery::mock(ContainerInterface::class);
         $container->shouldReceive('get')->with(ConfigInterface::class)->andReturn($config);
+        $container->shouldReceive('get')->with(HashidsFactory::class)->andReturn(new HashidsFactory());
 
         $manager = (new HashidsManagerFactory())($container);
         self::assertInstanceOf(HashidsManager::class, $manager);

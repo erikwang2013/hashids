@@ -243,7 +243,7 @@ Laravel 統合を動作させるには、プロジェクトに `laravel/framewor
 
 - `config/plugin/erikwang2013/hashids/app.php`：`enable` スイッチ。
 - `config/plugin/erikwang2013/hashids/bootstrap.php`：`Erikwang2013\Hashids\Webman\Bootstrap` を登録。
-- `config/hashids.php`：マルチ接続の設定（初回インストール時、または上書きを確認したときに書き込み）。
+- `config/hashids.php`：マルチ接続の設定（ファイルが存在しない場合、初回インストール時のみ書き込み。既存の設定は上書きされません）。
 
 自動コピーが実行されなかった場合は、パッケージ内から上記パスのサンプル設定を手動でコピーしてください。
 
