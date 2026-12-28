@@ -243,7 +243,7 @@ public function __construct(private Hashids $hashids) {}
 
 - `config/plugin/erikwang2013/hashids/app.php`: مفتاح التشغيل `enable`.
 - `config/plugin/erikwang2013/hashids/bootstrap.php`: تسجيل `Erikwang2013\Hashids\Webman\Bootstrap`.
-- `config/hashids.php`: إعدادات الاتصالات المتعددة (تُكتب عند أول تثبيت أو عند تأكيد الاستبدال).
+- `config/hashids.php`: إعدادات الاتصالات المتعددة (تُكتب عند أول تثبيت فقط إذا لم يكن الملف موجودًا؛ لا يُستبدل الإعداد الموجود أبدًا).
 
 إن لم تتم النسخ التلقائي، يمكنك نسخ الإعدادات النموذجية من المسارات أعلاه داخل الحزمة يدويًا.
 

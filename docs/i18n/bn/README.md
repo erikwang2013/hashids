@@ -243,7 +243,7 @@ Laravel ইন্টিগ্রেশন চালাতে প্রজেক�
 
 - `config/plugin/erikwang2013/hashids/app.php`: `enable` সুইচ।
 - `config/plugin/erikwang2013/hashids/bootstrap.php`: `Erikwang2013\Hashids\Webman\Bootstrap` রেজিস্টার করে।
-- `config/hashids.php`: মাল্টি-কানেকশন কনফিগ (প্রথম ইনস্টলে বা ওভাররাইট নিশ্চিত করলে লেখা হয়)।
+- `config/hashids.php`: মাল্টি-কানেকশন কনফিগ (ফাইল না থাকলে শুধু প্রথম ইনস্টলে লেখা হয়; বিদ্যমান কনফিগ কখনো ওভাররাইট হয় না)।
 
 অটো কপি না হলে, প্যাকেজের ভেতর থেকে উপরের পাথগুলোর নমুনা কনফিগ হাতে কপি করে নিতে পারেন।
 

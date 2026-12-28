@@ -243,7 +243,7 @@ Laravel 통합을 쓰려면 프로젝트에 `laravel/framework`(`illuminate/supp
 
 - `config/plugin/erikwang2013/hashids/app.php`: `enable` 스위치.
 - `config/plugin/erikwang2013/hashids/bootstrap.php`: `Erikwang2013\Hashids\Webman\Bootstrap` 등록.
-- `config/hashids.php`: 다중 연결 설정(최초 설치이거나 덮어쓰기를 확인했을 때 기록).
+- `config/hashids.php`: 다중 연결 설정(파일이 없을 때 최초 설치 시에만 기록되며, 기존 설정은 절대 덮어쓰지 않습니다).
 
 자동 복사가 실행되지 않았다면 패키지 안에서 위 경로의 예시 설정을 직접 복사할 수 있습니다.
 
