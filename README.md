@@ -12,7 +12,7 @@
 
 把数据库自增 ID 换成短小、不可猜测的字符串，**一套 API 同时跑在 Laravel、Webman、ThinkPHP、Hyperf、Yii 2、Yii 3 上**。
 
-底层依赖 [`hashids/hashids`](https://github.com/vinkla/hashids) v5；配置与用法对齐 [**vinkla/hashids**](https://github.com/vinkla/laravel-hashids)（多连接、默认连接、`HashidsManager` + 工厂），可平滑替换。
+底层依赖 [`hashids/hashids`](https://github.com/vinkla/hashids) v4.1 / v5；配置与用法对齐 [**vinkla/hashids**](https://github.com/vinkla/laravel-hashids)（多连接、默认连接、`HashidsManager` + 工厂），可平滑替换。
 
 ## 项目说明
 

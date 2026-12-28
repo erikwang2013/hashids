@@ -10,7 +10,7 @@
 
 데이터베이스 자동 증가 ID를 짧고 추측하기 어려운 문자열로 바꿉니다. **하나의 API로 Laravel, Webman, ThinkPHP, Hyperf, Yii 2, Yii 3에서 동시에 동작합니다**.
 
-내부적으로 [`hashids/hashids`](https://github.com/vinkla/hashids) v5에 의존하며, 설정과 사용법은 [**vinkla/hashids**](https://github.com/vinkla/laravel-hashids)(다중 연결, 기본 연결, `HashidsManager` + 팩토리)에 맞춰져 있어 매끄럽게 교체할 수 있습니다.
+내부적으로 [`hashids/hashids`](https://github.com/vinkla/hashids) v4.1 / v5에 의존하며, 설정과 사용법은 [**vinkla/hashids**](https://github.com/vinkla/laravel-hashids)(다중 연결, 기본 연결, `HashidsManager` + 팩토리)에 맞춰져 있어 매끄럽게 교체할 수 있습니다.
 
 ## 프로젝트 소개
 

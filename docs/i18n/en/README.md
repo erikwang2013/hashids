@@ -10,7 +10,7 @@
 
 Turn database auto-increment IDs into short, unguessable strings — **one API that runs on Laravel, Webman, ThinkPHP, Hyperf, Yii 2 and Yii 3 alike**.
 
-Built on [`hashids/hashids`](https://github.com/vinkla/hashids) v5; the configuration and usage follow [**vinkla/hashids**](https://github.com/vinkla/laravel-hashids) (multiple connections, default connection, `HashidsManager` + factory), so it is a drop-in replacement.
+Built on [`hashids/hashids`](https://github.com/vinkla/hashids) v4.1 / v5; the configuration and usage follow [**vinkla/hashids**](https://github.com/vinkla/laravel-hashids) (multiple connections, default connection, `HashidsManager` + factory), so it is a drop-in replacement.
 
 ## About
 

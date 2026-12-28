@@ -10,7 +10,7 @@
 
 Remplacez les ID auto-incrémentés de votre base de données par des chaînes courtes et imprévisibles : **une seule API, sur Laravel, Webman, ThinkPHP, Hyperf, Yii 2 et Yii 3 à la fois**.
 
-S'appuie sur [`hashids/hashids`](https://github.com/vinkla/hashids) v5 ; la configuration et l'usage s'alignent sur [**vinkla/hashids**](https://github.com/vinkla/laravel-hashids) (connexions multiples, connexion par défaut, `HashidsManager` + factory), pour un remplacement sans friction.
+S'appuie sur [`hashids/hashids`](https://github.com/vinkla/hashids) v4.1 / v5 ; la configuration et l'usage s'alignent sur [**vinkla/hashids**](https://github.com/vinkla/laravel-hashids) (connexions multiples, connexion par défaut, `HashidsManager` + factory), pour un remplacement sans friction.
 
 ## Présentation du projet
 

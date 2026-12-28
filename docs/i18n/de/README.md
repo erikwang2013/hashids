@@ -10,7 +10,7 @@
 
 Verwandelt Auto-Increment-IDs aus der Datenbank in kurze, nicht erratbare Strings — **eine API, die zugleich auf Laravel, Webman, ThinkPHP, Hyperf, Yii 2 und Yii 3 läuft**.
 
-Basiert auf [`hashids/hashids`](https://github.com/vinkla/hashids) v5; Konfiguration und Nutzung folgen [**vinkla/hashids**](https://github.com/vinkla/laravel-hashids) (mehrere Verbindungen, Standardverbindung, `HashidsManager` + Factory) und lassen sich reibungslos austauschen.
+Basiert auf [`hashids/hashids`](https://github.com/vinkla/hashids) v4.1 / v5; Konfiguration und Nutzung folgen [**vinkla/hashids**](https://github.com/vinkla/laravel-hashids) (mehrere Verbindungen, Standardverbindung, `HashidsManager` + Factory) und lassen sich reibungslos austauschen.
 
 ## Projektbeschreibung
 

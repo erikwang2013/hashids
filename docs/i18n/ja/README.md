@@ -10,7 +10,7 @@
 
 データベースの自動採番 ID を、短くて推測しにくい文字列に置き換えます。**ひとつの API が Laravel、Webman、ThinkPHP、Hyperf、Yii 2、Yii 3 で同時に動作します**。
 
-基盤として [`hashids/hashids`](https://github.com/vinkla/hashids) v5 に依存しています。設定と使い方は [**vinkla/hashids**](https://github.com/vinkla/laravel-hashids)（マルチ接続、デフォルト接続、`HashidsManager` + ファクトリ）に合わせてあり、スムーズに置き換えられます。
+基盤として [`hashids/hashids`](https://github.com/vinkla/hashids) v4.1 / v5 に依存しています。設定と使い方は [**vinkla/hashids**](https://github.com/vinkla/laravel-hashids)（マルチ接続、デフォルト接続、`HashidsManager` + ファクトリ）に合わせてあり、スムーズに置き換えられます。
 
 ## プロジェクト概要
 

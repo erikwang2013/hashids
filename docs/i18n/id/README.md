@@ -10,7 +10,7 @@
 
 Ubah ID auto-increment basis data menjadi string pendek yang sulit ditebak — **satu API yang sama berjalan di Laravel, Webman, ThinkPHP, Hyperf, Yii 2, dan Yii 3**.
 
-Lapisan bawahnya bergantung pada [`hashids/hashids`](https://github.com/vinkla/hashids) v5; konfigurasi dan cara pakainya selaras dengan [**vinkla/hashids**](https://github.com/vinkla/laravel-hashids) (multi-koneksi, koneksi default, `HashidsManager` + factory), sehingga bisa digantikan dengan mulus.
+Lapisan bawahnya bergantung pada [`hashids/hashids`](https://github.com/vinkla/hashids) v4.1 / v5; konfigurasi dan cara pakainya selaras dengan [**vinkla/hashids**](https://github.com/vinkla/laravel-hashids) (multi-koneksi, koneksi default, `HashidsManager` + factory), sehingga bisa digantikan dengan mulus.
 
 ## Tentang Proyek
 

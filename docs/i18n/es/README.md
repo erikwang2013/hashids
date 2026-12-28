@@ -10,7 +10,7 @@
 
 Convierte los ID autoincrementales de la base de datos en cadenas cortas e imposibles de adivinar, **con una sola API que corre a la vez en Laravel, Webman, ThinkPHP, Hyperf, Yii 2 y Yii 3**.
 
-Se apoya en [`hashids/hashids`](https://github.com/vinkla/hashids) v5; la configuración y el uso siguen a [**vinkla/hashids**](https://github.com/vinkla/laravel-hashids) (múltiples conexiones, conexión por defecto, `HashidsManager` + fábrica), por lo que la sustitución es transparente.
+Se apoya en [`hashids/hashids`](https://github.com/vinkla/hashids) v4.1 / v5; la configuración y el uso siguen a [**vinkla/hashids**](https://github.com/vinkla/laravel-hashids) (múltiples conexiones, conexión por defecto, `HashidsManager` + fábrica), por lo que la sustitución es transparente.
 
 ## Descripción del proyecto
 

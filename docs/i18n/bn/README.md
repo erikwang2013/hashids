@@ -10,7 +10,7 @@
 
 ডেটাবেসের অটো-ইনক্রিমেন্ট ID-কে বদলে দিন ছোট, আন্দাজ করা কঠিন স্ট্রিংয়ে — **একই API একসাথে চলে Laravel, Webman, ThinkPHP, Hyperf, Yii 2 ও Yii 3-এ**।
 
-নিচের স্তরে নির্ভরতা [`hashids/hashids`](https://github.com/vinkla/hashids) v5; কনফিগ ও ব্যবহার [**vinkla/hashids**](https://github.com/vinkla/laravel-hashids)-এর সাথে মিলিয়ে রাখা হয়েছে (মাল্টি-কানেকশন, ডিফল্ট কানেকশন, `HashidsManager` + ফ্যাক্টরি), তাই ঝামেলাহীনভাবে বদলে ফেলা যায়।
+নিচের স্তরে নির্ভরতা [`hashids/hashids`](https://github.com/vinkla/hashids) v4.1 / v5; কনফিগ ও ব্যবহার [**vinkla/hashids**](https://github.com/vinkla/laravel-hashids)-এর সাথে মিলিয়ে রাখা হয়েছে (মাল্টি-কানেকশন, ডিফল্ট কানেকশন, `HashidsManager` + ফ্যাক্টরি), তাই ঝামেলাহীনভাবে বদলে ফেলা যায়।
 
 ## প্রকল্প পরিচিতি
 
