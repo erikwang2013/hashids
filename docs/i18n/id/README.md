@@ -142,6 +142,8 @@ Koneksi dibangun **sesuai kebutuhan**: proses yang hanya memanggil koneksi defau
 composer require erikwang2013/hashids
 ```
 
+> **Versi PHP**: `composer.json` mendeklarasikan `"php": "^8.0"` dan matriks CI mencakup PHP 8.0 – 8.6 (termasuk PHP 8.5 / 8.6). Suite utama memiliki 94 tes / 272 asersi, dan job terpisah di PHP 8.2 menjalankan tes kontrak framework nyata.
+
 > **Lingkungan runtime**: `hashids/hashids` di lapisan bawah **wajib** memiliki `ext-bcmath` atau `ext-gmp` (pilih salah satu); jika tidak, pengodean pertama akan melempar
 > `RuntimeException: Missing math extension for Hashids`. Kedua ekstensi itu di `hashids/hashids` hanya tercantum di `suggest`,
 > sedangkan Composer 2 tidak lagi menampilkan suggest — maka pada image ramping (misalnya `php:8.3-fpm-alpine`) tidak ada peringatan saat instalasi dan baru meledak saat runtime,
@@ -299,7 +301,7 @@ Mendaftarkan `HashidsManager` melalui **kelas service kustom**; konfigurasinya t
 
 **Mendaftarkan service**
 
-Tambahkan ke `services` pada **`config/service.php`** aplikasi (path persisnya bisa berbeda tergantung versi TP):
+Tambahkan langsung ke array yang dikembalikan **`app/service.php`** aplikasi (skeleton default ThinkPHP 8; versi lama atau skeleton kustom bisa berbeda — tidak perlu kunci `services`):
 
 ```php
 <?php
@@ -354,7 +356,7 @@ $hash = $client->encode(1);
 app(HashidsManager::class)->connection('alternative')->encode(100);
 ```
 
-Integrasi ThinkPHP mewarisi `think\Service` dan harus dipakai di lingkungan **`topthink/framework`** (paket ini mencantumkannya sebagai suggest).
+Integrasi ThinkPHP mewarisi `think\Service` dan harus dipakai di lingkungan **`topthink/framework`** (paket ini mencantumkannya sebagai suggest). Paket ini tidak mendefinisikan fungsi helper global sehingga tidak bentrok dengan helper `app()` / `env()` / `config()` milik ThinkPHP; terverifikasi di aplikasi ThinkPHP 8 bersih (topthink/framework 8.1) bahwa `php think service:discover` keluar dengan kode 0 dan `app('hashids')` berhasil diresolusi.
 
 ---
 

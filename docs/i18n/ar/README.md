@@ -142,6 +142,8 @@ hashids/
 composer require erikwang2013/hashids
 ```
 
+> **إصدارات PHP**: يعلن `composer.json` عن `"php": "^8.0"`، وتغطي مصفوفة CI الإصدارات PHP 8.0 – 8.6 (بما فيها PHP 8.5 / 8.6). تضم المجموعة الرئيسية 94 اختبارًا و272 تأكيدًا، فيما تشغّل مهمة منفصلة على PHP 8.2 اختبارات العقد مع الأطر الحقيقية.
+
 > **بيئة التشغيل**: الحزمة الأساسية `hashids/hashids` **تتطلّب** وجود `ext-bcmath` أو `ext-gmp` (أحدهما)، وإلا فسيُرمى
 > `RuntimeException: Missing math extension for Hashids` عند أول عملية ترميز. هذان الامتدادان مذكوران في `hashids/hashids` ضمن `suggest` فقط،
 > وComposer 2 لم يعد يطبع اقتراحات suggest — لذا على الصور المصغّرة (مثل `php:8.3-fpm-alpine`) لا يظهر أي تنبيه وقت التثبيت، ولا ينفجر الأمر إلا وقت التشغيل،
@@ -299,7 +301,7 @@ $manager->connection('alternative')->encode(99);
 
 **تسجيل الخدمة**
 
-أضِف في `services` داخل **`config/service.php`** للتطبيق (قد يختلف المسار حسب إصدار TP):
+أضِف مباشرةً إلى المصفوفة التي يعيدها **`app/service.php`** في التطبيق (الهيكل الافتراضي في ThinkPHP 8؛ قد تختلف الإصدارات الأقدم أو الهياكل المخصصة — لا حاجة لمفتاح `services`):
 
 ```php
 <?php
@@ -354,7 +356,7 @@ $hash = $client->encode(1);
 app(HashidsManager::class)->connection('alternative')->encode(100);
 ```
 
-يرث تكامل ThinkPHP الصنف `think\Service`، ويحتاج بيئة **`topthink/framework`** (مدرج في suggest في هذه الحزمة).
+يرث تكامل ThinkPHP الصنف `think\Service`، ويحتاج بيئة **`topthink/framework`** (مدرج في suggest في هذه الحزمة). لا تعرّف هذه الحزمة أي دوال مساعدة عالمية، لذا لا تتعارض مع دوال ThinkPHP المساعدة `app()` / `env()` / `config()`؛ وقد جرى التحقق في تطبيق ThinkPHP 8 نظيف (topthink/framework 8.1) حيث ينتهي `php think service:discover` بالرمز 0 ويُحلّ `app('hashids')` بنجاح.
 
 ---
 
