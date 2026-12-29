@@ -142,6 +142,8 @@ hashids/
 composer require erikwang2013/hashids
 ```
 
+> **PHP 버전**: `composer.json` 은 `"php": "^8.0"` 을 선언하며 CI 매트릭스는 PHP 8.0 – 8.6(PHP 8.5 / 8.6 포함)을 커버합니다. 메인 스위트는 94개 테스트 / 272개 어서션이고, 별도의 PHP 8.2 작업에서 실제 프레임워크 계약 테스트를 실행합니다.
+
 > **실행 환경**: 하위 `hashids/hashids` 에는 `ext-bcmath` 또는 `ext-gmp` 중 하나가 **반드시** 필요하며, 없으면 첫 인코딩에서
 > `RuntimeException: Missing math extension for Hashids` 가 발생합니다. 이 두 확장은 `hashids/hashids` 에서 `suggest` 에만 기재되어
 > 있는데 Composer 2 는 suggest 를 더 이상 출력하지 않습니다 — 그래서 슬림 이미지(예: `php:8.3-fpm-alpine`)에서는 설치 시점에
@@ -299,7 +301,7 @@ Composer 로 패키지를 제거하면 `Plugin::uninstall` 이 실행되어 `con
 
 **서비스 등록**
 
-애플리케이션의 **`config/service.php`**(정확한 경로는 TP 버전에 따라 다를 수 있음) `services` 에 추가합니다:
+애플리케이션의 **`app/service.php`**(ThinkPHP 8 기본 스켈레톤, 구버전이나 사용자 정의 스켈레톤은 다를 수 있음)가 반환하는 배열에 바로 추가합니다(`services` 키 불필요):
 
 ```php
 <?php
@@ -354,7 +356,7 @@ $hash = $client->encode(1);
 app(HashidsManager::class)->connection('alternative')->encode(100);
 ```
 
-ThinkPHP 통합은 `think\Service` 를 상속하므로 **`topthink/framework`** 환경에서 사용해야 합니다(이 패키지는 suggest로만 표기).
+ThinkPHP 통합은 `think\Service` 를 상속하므로 **`topthink/framework`** 환경에서 사용해야 합니다(이 패키지는 suggest로만 표기). 이 패키지는 전역 헬퍼 함수를 정의하지 않으므로 ThinkPHP의 `app()` / `env()` / `config()` 헬퍼와 충돌하지 않습니다. 깨끗한 ThinkPHP 8 앱(topthink/framework 8.1)에서 `php think service:discover` 가 종료 코드 0으로 끝나고 `app('hashids')` 가 정상 해석됨을 확인했습니다.
 
 ---
 

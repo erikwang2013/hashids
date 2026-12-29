@@ -144,6 +144,8 @@ hashids/
 composer require erikwang2013/hashids
 ```
 
+> **PHP 版本**：`composer.json` 声明 `"php": "^8.0"`，CI 测试矩阵覆盖 PHP 8.0 – 8.6（含 PHP 8.5 / 8.6）；主测试套件 94 个测试、272 个断言，PHP 8.2 作业另跑真框架契约测试。
+
 > **运行环境**：底层 `hashids/hashids` **必须**有 `ext-bcmath` 或 `ext-gmp`（二选一），否则第一次编码就会抛
 > `RuntimeException: Missing math extension for Hashids`。这两个扩展在 `hashids/hashids` 里只列于 `suggest`，
 > 而 Composer 2 已不再打印 suggest —— 于是在精简镜像（如 `php:8.3-fpm-alpine`）上安装期毫无提示、运行期才炸，
@@ -301,7 +303,7 @@ Composer 卸载包时会触发 `Plugin::uninstall`，移除 `config/plugin/erikw
 
 **注册服务**
 
-在应用 **`config/service.php`**（具体路径随 TP 版本可能不同）的 `services` 中加入：
+在应用 **`app/service.php`**（ThinkPHP 8 默认骨架；旧版本或自定义骨架可能不同）返回的数组中直接加入（无需 `services` 键）：
 
 ```php
 <?php
@@ -356,7 +358,7 @@ $hash = $client->encode(1);
 app(HashidsManager::class)->connection('alternative')->encode(100);
 ```
 
-ThinkPHP 集成继承 `think\Service`，需在 **`topthink/framework`** 环境中使用（本包列为 suggest）。
+ThinkPHP 集成继承 `think\Service`，需在 **`topthink/framework`** 环境中使用（本包列为 suggest）。本包不定义任何全局助手函数，不会与 ThinkPHP 的 `app()` / `env()` / `config()` 等助手冲突；已在干净的 ThinkPHP 8 应用（topthink/framework 8.1）中验证 `php think service:discover` 退出码为 0 且 `app('hashids')` 可正常解析。
 
 ---
 

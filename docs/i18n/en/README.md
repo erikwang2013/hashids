@@ -142,6 +142,8 @@ Connections are built **on demand**: a process that only ever uses the default c
 composer require erikwang2013/hashids
 ```
 
+> **PHP versions**: `composer.json` declares `"php": "^8.0"`, and the CI matrix covers PHP 8.0 – 8.6 (including PHP 8.5 / 8.6). The main suite has 94 tests / 272 assertions, and a separate PHP 8.2 job runs the real-framework contract tests.
+
 > **Runtime requirements**: the underlying `hashids/hashids` **must** have `ext-bcmath` or `ext-gmp` (one of the two), otherwise the very first encode throws
 > `RuntimeException: Missing math extension for Hashids`. Those two extensions are listed only under `suggest` inside `hashids/hashids`,
 > and Composer 2 no longer prints suggestions — so on a slim image (such as `php:8.3-fpm-alpine`) you get no warning at install time and it blows up at runtime,
@@ -299,7 +301,7 @@ A **custom service class** registers `HashidsManager`; the config is still the *
 
 **Registering the service**
 
-Add the following to `services` in the application's **`config/service.php`** (the exact path may differ between TP versions):
+Add the following directly to the array returned by the application's **`app/service.php`** (the ThinkPHP 8 skeleton; older or custom skeletons may differ — no `services` key needed):
 
 ```php
 <?php
@@ -354,7 +356,7 @@ $hash = $client->encode(1);
 app(HashidsManager::class)->connection('alternative')->encode(100);
 ```
 
-The ThinkPHP integration extends `think\Service` and must be used in a **`topthink/framework`** environment (listed as suggest by this package).
+The ThinkPHP integration extends `think\Service` and must be used in a **`topthink/framework`** environment (listed as suggest by this package). This package defines no global helper functions, so it cannot collide with ThinkPHP's `app()` / `env()` / `config()` helpers; verified in a clean ThinkPHP 8 app (topthink/framework 8.1) where `php think service:discover` exits 0 and `app('hashids')` resolves.
 
 ---
 

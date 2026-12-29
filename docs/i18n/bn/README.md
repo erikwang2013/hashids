@@ -142,6 +142,8 @@ hashids/
 composer require erikwang2013/hashids
 ```
 
+> **PHP সংস্করণ**: `composer.json`-এ `"php": "^8.0"` ঘোষিত, আর CI ম্যাট্রিক্স PHP 8.0 – 8.6 (PHP 8.5 / 8.6 সহ) কভার করে। মূল স্যুটে 94টি টেস্ট / 272টি অ্যাসারশন আছে, এবং আলাদা PHP 8.2 জবে প্রকৃত ফ্রেমওয়ার্কের কন্ট্র্যাক্ট টেস্ট চলে।
+
 > **রানটাইম এনভায়রনমেন্ট**: নিচের স্তরের `hashids/hashids`-এর জন্য `ext-bcmath` বা `ext-gmp` (দুটোর একটি) **অবশ্যই** থাকতে হবে, না হলে প্রথম এনকোডেই ছোঁড়ে
 > `RuntimeException: Missing math extension for Hashids`। এই দুটি এক্সটেনশন `hashids/hashids`-এ শুধু `suggest`-এ আছে,
 > আর Composer 2 আর suggest প্রিন্ট করে না — ফলে স্লিম ইমেজে (যেমন `php:8.3-fpm-alpine`) ইনস্টলের সময় কোনো ইঙ্গিতই মেলে না, ধরা পড়ে শুধু রানটাইমে,
@@ -299,7 +301,7 @@ Composer প্যাকেজ আনইনস্টল করার সময�
 
 **সার্ভিস রেজিস্টার**
 
-অ্যাপের **`config/service.php`**-এর `services`-এ যোগ করুন (TP সংস্করণভেদে সঠিক পাথ আলাদা হতে পারে):
+অ্যাপের **`app/service.php`** (ThinkPHP 8-এর ডিফল্ট স্কেলিটন; পুরোনো বা কাস্টম স্কেলিটনে আলাদা হতে পারে — `services` key লাগে না) যা রিটার্ন করে সেই array-তে সরাসরি যোগ করুন:
 
 ```php
 <?php
@@ -354,7 +356,7 @@ $hash = $client->encode(1);
 app(HashidsManager::class)->connection('alternative')->encode(100);
 ```
 
-ThinkPHP ইন্টিগ্রেশন `think\Service` থেকে ইনহেরিট করে, **`topthink/framework`** পরিবেশে ব্যবহার করতে হয় (এই প্যাকেজে suggest হিসেবে আছে)।
+ThinkPHP ইন্টিগ্রেশন `think\Service` থেকে ইনহেরিট করে, **`topthink/framework`** পরিবেশে ব্যবহার করতে হয় (এই প্যাকেজে suggest হিসেবে আছে)। এই প্যাকেজ কোনো গ্লোবাল হেল্পার ফাংশন সংজ্ঞায়িত করে না, তাই ThinkPHP-র `app()` / `env()` / `config()` হেল্পারের সাথে সংঘর্ষ হয় না; একটি পরিষ্কার ThinkPHP 8 অ্যাপে (topthink/framework 8.1) যাচাই করা হয়েছে যে `php think service:discover` exit code 0 দেয় এবং `app('hashids')` ঠিকভাবে resolve হয়।
 
 ---
 

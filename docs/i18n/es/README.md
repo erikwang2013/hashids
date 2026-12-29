@@ -142,6 +142,8 @@ Las conexiones se construyen **bajo demanda**: un proceso que solo usa la conexi
 composer require erikwang2013/hashids
 ```
 
+> **Versiones de PHP**: `composer.json` declara `"php": "^8.0"` y la matriz de CI cubre PHP 8.0 – 8.6 (incluidos PHP 8.5 / 8.6). La suite principal tiene 94 pruebas / 272 aserciones, y un job aparte en PHP 8.2 ejecuta las pruebas de contrato con frameworks reales.
+
 > **Entorno de ejecución**: el paquete base `hashids/hashids` **necesita** `ext-bcmath` o `ext-gmp` (uno de los dos), o la primera codificación lanzará
 > `RuntimeException: Missing math extension for Hashids`. Esas dos extensiones solo figuran en el `suggest` de `hashids/hashids`, y Composer 2 ya no imprime los suggest:
 > en una imagen minimalista (como `php:8.3-fpm-alpine`) la instalación no avisa de nada y el fallo aparece en ejecución, con un 500 en cada petición
@@ -299,7 +301,7 @@ Registra `HashidsManager` mediante una **clase de servicio propia**; la configur
 
 **Registrar el servicio**
 
-Añade lo siguiente a `services` en el **`config/service.php`** de la aplicación (la ruta exacta puede variar según la versión de TP):
+Añade lo siguiente directamente al array que devuelve **`app/service.php`** de la aplicación (esqueleto por defecto de ThinkPHP 8; versiones antiguas o esqueletos propios pueden variar — no hace falta la clave `services`):
 
 ```php
 <?php
@@ -354,7 +356,7 @@ $hash = $client->encode(1);
 app(HashidsManager::class)->connection('alternative')->encode(100);
 ```
 
-La integración con ThinkPHP extiende `think\Service`, así que requiere un entorno con **`topthink/framework`** (este paquete lo lista como suggest).
+La integración con ThinkPHP extiende `think\Service`, así que requiere un entorno con **`topthink/framework`** (este paquete lo lista como suggest). Este paquete no define funciones auxiliares globales, por lo que no colisiona con los helpers `app()` / `env()` / `config()` de ThinkPHP; verificado en una aplicación ThinkPHP 8 limpia (topthink/framework 8.1) donde `php think service:discover` sale con código 0 y `app('hashids')` se resuelve.
 
 ---
 

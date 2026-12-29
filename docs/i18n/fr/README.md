@@ -142,6 +142,8 @@ Les connexions sont **construites à la demande** : un processus qui n'appelle q
 composer require erikwang2013/hashids
 ```
 
+> **Versions PHP** : `composer.json` déclare `"php": "^8.0"` et la matrice CI couvre PHP 8.0 – 8.6 (y compris PHP 8.5 / 8.6). La suite principale compte 94 tests / 272 assertions, et un job séparé sous PHP 8.2 exécute les tests de contrat sur les frameworks réels.
+
 > **Environnement d'exécution** : le paquet sous-jacent `hashids/hashids` **exige** `ext-bcmath` ou `ext-gmp` (l'un des deux), sinon le premier encodage lève
 > `RuntimeException: Missing math extension for Hashids`. Ces deux extensions ne sont listées que dans le `suggest` de `hashids/hashids`, et Composer 2
 > n'affiche plus les suggest : sur une image allégée (comme `php:8.3-fpm-alpine`), l'installation ne signale donc rien et la panne ne survient qu'à l'exécution,
@@ -299,7 +301,7 @@ Enregistrement de `HashidsManager` via une **classe de service personnalisée** 
 
 **Enregistrer le service**
 
-Dans le **`config/service.php`** de l'application (le chemin exact peut varier selon la version de TP), ajoutez dans `services` :
+Ajoutez directement dans le tableau retourné par **`app/service.php`** de l'application (squelette par défaut de ThinkPHP 8 ; les versions ou squelettes personnalisés peuvent différer — pas de clé `services` nécessaire) :
 
 ```php
 <?php
@@ -354,7 +356,7 @@ $hash = $client->encode(1);
 app(HashidsManager::class)->connection('alternative')->encode(100);
 ```
 
-L'intégration ThinkPHP hérite de `think\Service` et nécessite l'environnement **`topthink/framework`** (listé en suggest par ce paquet).
+L'intégration ThinkPHP hérite de `think\Service` et nécessite l'environnement **`topthink/framework`** (listé en suggest par ce paquet). Ce paquet ne définit aucune fonction d'aide globale et n'entre donc pas en collision avec les helpers `app()` / `env()` / `config()` de ThinkPHP ; vérifié dans une application ThinkPHP 8 propre (topthink/framework 8.1) où `php think service:discover` sort avec le code 0 et `app('hashids')` se résout.
 
 ---
 

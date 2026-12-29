@@ -2,10 +2,11 @@ name: Tests
 
 # PHP 版本兼容矩阵 —— 让 composer.json 里的兼容声明变成实证。
 #
-# 覆盖 `"php": "^8.0"` 的全部 8.x，以及 `hashids/hashids ^4.1 || ^5.0` 的两条分支：
+# 覆盖 `"php": "^8.0"` 的全部 8.x（8.0 – 8.6，含 PHP 8.5 / 8.6），
+# 以及 `hashids/hashids ^4.1 || ^5.0` 的两条分支：
 #
 #   * 矩阵作业：各 PHP 版本各自解析依赖（仓库不提交 composer.lock，见 .gitignore）。
-#     顺带覆盖 phpunit 9 / 10 / 11 三个大版本 —— 8.0 上只能装到 9.6，8.2+ 会装 11.x。
+#     顺带覆盖 phpunit 9 / 10 / 11 三个大版本 —— 8.0 上只能装到 9.6，8.2–8.6 会装 11.x。
 #   * lowest 作业：PHP 8.0 + `--prefer-lowest`，显式把 hashids 钉到 4.1。
 #     这一条不能靠矩阵顺带覆盖：8.0 上装到 4.x 只是因为 hashids 5.x 的 `php: ^8.1`
 #     把它挡住了，哪天 5.x 放宽了 PHP 要求，4.x 分支就会**静默失去覆盖**。
@@ -30,7 +31,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
+        php: ['8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
     steps:
       - uses: actions/checkout@v4
 
