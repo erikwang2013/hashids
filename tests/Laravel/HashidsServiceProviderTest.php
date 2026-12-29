@@ -37,20 +37,12 @@ final class HashidsServiceProviderTest extends TestCase
         Mockery::close();
     }
 
-    public function test_provider_is_deferred_and_provides_all_services(): void
+    public function test_provider_is_eager_so_config_merges_at_boot(): void
     {
         $app = Mockery::mock(Container::class);
         $provider = new HashidsServiceProvider($app);
 
-        self::assertInstanceOf(DeferrableProvider::class, $provider);
-        self::assertSame([
-            HashidsFactory::class,
-            HashidsManager::class,
-            'hashids',
-            'hashids.factory',
-            'hashids.connection',
-            HashidsClient::class,
-        ], $provider->provides());
+        self::assertNotInstanceOf(DeferrableProvider::class, $provider);
     }
 
     public function test_register_binds_singletons_alias_and_client(): void

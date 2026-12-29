@@ -89,7 +89,7 @@ hashids/
 │   ├── architecture.svg                       # アーキテクチャ設計図
 │   ├── features.svg                           # 機能設計図
 │   └── lifecycle.svg                          # ライフサイクル図
-├── .github/workflows/release.yml              # main へのプッシュで自動的にタグを打ち release を作成
+├── .github/workflows/release.yml              # main で Tests が通ると自動的にタグを打ち release を作成
 ├── composer.json
 └── phpunit.xml.dist
 ```
@@ -152,7 +152,7 @@ composer require erikwang2013/hashids
 リポジトリの `config/hashids.php` と一致します：
 
 - `default`：デフォルトの接続名（例：`main`）。
-- `connections`：接続名 => `salt`、`length`、任意で `alphabet`。
+- `connections`：接続名 => `salt`、`length`、任意で `alphabet`。`length` は整数または数字文字列（例：`'8'`）である必要があり、それ以外は `InvalidArgumentException` を投げます。
 
 > **Hyperf** は設定ファイルのパスが異なります（`config/autoload/hashids.php`）。ただし構造は同じです。後述の Hyperf の節を参照してください。
 >

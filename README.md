@@ -91,7 +91,7 @@ hashids/
 │   ├── architecture.svg                       # 架构设计图
 │   ├── features.svg                           # 功能设计图
 │   └── lifecycle.svg                          # 生命周期图
-├── .github/workflows/release.yml              # 推送 main 后自动打 tag 并发 release
+├── .github/workflows/release.yml              # Tests 通过后自动打 tag 并发 release
 ├── composer.json
 └── phpunit.xml.dist
 ```
@@ -154,7 +154,7 @@ composer require erikwang2013/hashids
 与仓库 `config/hashids.php` 一致：
 
 - `default`：默认连接名（如 `main`）。
-- `connections`：连接名 => `salt`、`length`、可选 `alphabet`。
+- `connections`：连接名 => `salt`、`length`、可选 `alphabet`。`length` 必须是整数或数字字符串（如 `'8'`），否则抛 `InvalidArgumentException`。
 
 > **Hyperf** 的配置文件路径不同（`config/autoload/hashids.php`），但结构相同，见下文 Hyperf 小节。
 >

@@ -89,7 +89,7 @@ hashids/
 │   ├── architecture.svg                       # Схема архитектуры
 │   ├── features.svg                           # Схема возможностей
 │   └── lifecycle.svg                          # Схема жизненного цикла
-├── .github/workflows/release.yml              # Авто-тег и release после push в main
+├── .github/workflows/release.yml              # Авто-тег и release после успешных Tests в main
 ├── composer.json
 └── phpunit.xml.dist
 ```
@@ -152,7 +152,7 @@ composer require erikwang2013/hashids
 Совпадает с `config/hashids.php` в репозитории:
 
 - `default`: имя соединения по умолчанию (например, `main`).
-- `connections`: имя соединения => `salt`, `length`, опционально `alphabet`.
+- `connections`: имя соединения => `salt`, `length`, опционально `alphabet`. `length` должен быть целым числом или строкой цифр (например, `'8'`), иначе выбрасывается `InvalidArgumentException`.
 
 > У **Hyperf** другой путь к файлу настроек (`config/autoload/hashids.php`), но структура та же, см. раздел Hyperf ниже.
 >

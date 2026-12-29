@@ -89,7 +89,7 @@ hashids/
 │   ├── architecture.svg                       # आर्किटेक्चर डिज़ाइन आरेख
 │   ├── features.svg                           # फ़ीचर डिज़ाइन आरेख
 │   └── lifecycle.svg                          # लाइफ़साइकिल आरेख
-├── .github/workflows/release.yml              # main पर push करने पर स्वतः tag और release
+├── .github/workflows/release.yml              # main पर Tests पास होने पर स्वतः tag और release
 ├── composer.json
 └── phpunit.xml.dist
 ```
@@ -152,7 +152,7 @@ composer require erikwang2013/hashids
 रिपॉज़िटरी की `config/hashids.php` के समान:
 
 - `default`: डिफ़ॉल्ट कनेक्शन का नाम (जैसे `main`)।
-- `connections`: कनेक्शन नाम => `salt`, `length`, वैकल्पिक `alphabet`।
+- `connections`: कनेक्शन नाम => `salt`, `length`, वैकल्पिक `alphabet`। `length` पूर्णांक या अंकों की स्ट्रिंग (जैसे `'8'`) होना चाहिए; अन्यथा `InvalidArgumentException` फेंकता है।
 
 > **Hyperf** की कॉन्फ़िग फ़ाइल का **पथ** अलग है (`config/autoload/hashids.php`), पर **संरचना समान** है — नीचे Hyperf अनुभाग देखें।
 >

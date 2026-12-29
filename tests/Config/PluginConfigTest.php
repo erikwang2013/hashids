@@ -54,6 +54,14 @@ final class PluginConfigTest extends TestCase
         }
     }
 
+    public function test_laravel_and_hyperf_config_templates_stay_in_sync(): void
+    {
+        self::assertSame(
+            require $this->root . '/config/hashids.php',
+            require $this->root . '/config/autoload/hashids.php'
+        );
+    }
+
     public function test_hyperf_config_is_flat(): void
     {
         $config = require $this->root . '/config/autoload/hashids.php';

@@ -13,10 +13,9 @@ namespace Erikwang2013\Hashids\Laravel;
 use Erikwang2013\Hashids\HashidsFactory;
 use Erikwang2013\Hashids\HashidsManager;
 use Hashids\Hashids as HashidsClient;
-use Illuminate\Contracts\Support\DeferrableProvider;
 use Illuminate\Support\ServiceProvider;
 
-final class HashidsServiceProvider extends ServiceProvider implements DeferrableProvider
+final class HashidsServiceProvider extends ServiceProvider
 {
     private const CONFIG_PATH = __DIR__ . '/../../config/hashids.php';
 
@@ -49,20 +48,5 @@ final class HashidsServiceProvider extends ServiceProvider implements Deferrable
         // 从 vinkla 迁移过来的代码里若有 app('hashids.factory') 之类的取用，靠这两条才不会断。
         $this->app->alias(HashidsFactory::class, 'hashids.factory');
         $this->app->alias(HashidsClient::class, 'hashids.connection');
-    }
-
-    /**
-     * @return array<int, string>
-     */
-    public function provides(): array
-    {
-        return [
-            HashidsFactory::class,
-            HashidsManager::class,
-            'hashids',
-            'hashids.factory',
-            'hashids.connection',
-            HashidsClient::class,
-        ];
     }
 }

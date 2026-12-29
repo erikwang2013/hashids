@@ -89,7 +89,7 @@ hashids/
 │   ├── architecture.svg                       # আর্কিটেকচার ডায়াগ্রাম
 │   ├── features.svg                           # ফিচার ডায়াগ্রাম
 │   └── lifecycle.svg                          # লাইফসাইকল ডায়াগ্রাম
-├── .github/workflows/release.yml              # main-এ পুশ করলে অটো ট্যাগ ও রিলিজ
+├── .github/workflows/release.yml              # main-এ Tests পাস করলে অটো ট্যাগ ও রিলিজ
 ├── composer.json
 └── phpunit.xml.dist
 ```
@@ -152,7 +152,7 @@ composer require erikwang2013/hashids
 রিপোর `config/hashids.php`-এর সাথে হুবহু এক:
 
 - `default`: ডিফল্ট কানেকশনের নাম (যেমন `main`)।
-- `connections`: কানেকশনের নাম => `salt`, `length`, ঐচ্ছিক `alphabet`।
+- `connections`: কানেকশনের নাম => `salt`, `length`, ঐচ্ছিক `alphabet`। `length` অবশ্যই পূর্ণসংখ্যা বা অঙ্কের স্ট্রিং হতে হবে (যেমন `'8'`); অন্যথায় `InvalidArgumentException` ছোঁড়ে।
 
 > **Hyperf**-এর কনফিগ ফাইলের **পাথ** আলাদা (`config/autoload/hashids.php`), কিন্তু **স্ট্রাকচার একই** — নিচের Hyperf অংশ দেখুন।
 >

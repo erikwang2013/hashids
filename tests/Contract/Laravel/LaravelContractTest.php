@@ -15,20 +15,15 @@ use Erikwang2013\Hashids\HashidsManager;
 use Erikwang2013\Hashids\Laravel\Facades\Hashids as HashidsFacade;
 use Erikwang2013\Hashids\Laravel\HashidsServiceProvider;
 use Hashids\Hashids as HashidsClient;
-use Illuminate\Config\Repository;
-use Illuminate\Foundation\Application;
 use Orchestra\Testbench\TestCase;
 
 /**
  * Laravel 集成契约测试 —— 用**真 Laravel**（orchestra/testbench）跑，不用 Mockery 假容器。
  *
  * 存在理由：tests/Laravel/HashidsServiceProviderTest.php 全是假容器 + 手写替身，
- * 而框架生命周期级别的行为（provider 怎么进 deferred 清单、boot 的时机、console
- * kernel 的 loadDeferredProviders、vendor:publish 的标签注册时机）在替身里根本
- * 不存在 —— 替身是按假设写的，假设错了它只会一路绿下去。本项目负责人在 Laravel
- * 侧两次误判（以为 DeferrableProvider 会让 `vendor:publish --tag=hashids-config`
- * 失效，实测正常；以为容器键已对齐 vinkla 而实际缺 hashids.factory /
- * hashids.connection），两次都只靠手工验证过一次。这个文件把那两条钉进回归网。
+ * 而框架生命周期级别的行为（provider 注册/boot 的时机、配置合并的时间点、
+ * vendor:publish 的标签注册时机）在替身里根本不存在 —— 替身是按假设写的，
+ * 假设错了它只会一路绿下去。这个文件把真实生命周期钉进回归网。
  *
  * 跑法：vendor/bin/phpunit --configuration phpunit.contract-laravel.xml
  * （与 Webman 不能同 vendor：两边都定义全局 base_path()，详见 Laravel/bootstrap.php）
@@ -48,7 +43,7 @@ final class LaravelContractTest extends TestCase
     /**
      * provider 注册完、**尚未 boot** 那一刻的容器抓拍（见 getEnvironmentSetUp）。
      *
-     * @var array<string, bool>
+     * @var array<string, mixed>
      */
     private array $beforeBoot = [];
 
@@ -81,25 +76,21 @@ final class LaravelContractTest extends TestCase
     /**
      * 这个钩子被调用的时机很关键：testbench 在
      * CreatesApplication::resolveApplicationBootstrappers() 里按
-     *   RegisterProviders（provider 进 deferred 清单）
+     *   RegisterProviders（非 deferred 的 provider 在此执行 register()）
      *   → defineEnvironment / getEnvironmentSetUp（← 这里）
      *   → BootProviders（boot，publishes 在此注册）
-     *   → ConsoleKernel::bootstrap()（loadDeferredProviders，全部 deferred 被加载）
-     * 的顺序走。所以这里正对应真应用里「provider 已交给容器、服务还没注册、
-     * 谁都没解析过」的那一刻，抓拍下来才有意义。
+     * 的顺序走。所以这里正对应真应用里「provider 已注册、配置已合并、
+     * 尚未 boot」的那一刻，抓拍下来才有意义。
      */
     protected function getEnvironmentSetUp($app): void
     {
         $app->useConfigPath($this->configPath);
 
-        // 注意不能用 bound() 当「是否已注册」的探针：Application::bound() 被重写成
-        // isDeferredService() || parent::bound()，「在 deferred 清单里」也算真。
-        // 要证明「一个绑定都没注册」只能直接看 bindings / aliases / loadedProviders。
         $this->beforeBoot = [
-            'has' => $app->has('hashids'),
             'deferred' => $app->isDeferredService('hashids'),
             'registered' => $app->isAlias('hashids') || array_key_exists(HashidsManager::class, $app->getBindings()),
             'loaded' => $app->providerIsLoaded(HashidsServiceProvider::class),
+            'config' => $app['config']->get('hashids'),
         ];
     }
 
@@ -167,56 +158,31 @@ final class LaravelContractTest extends TestCase
     }
 
     /**
-     * DeferrableProvider 的真实行为：provides() 的内容，以及「懒」确实成立。
-     *
-     * 负责人误判过的那条（DeferrableProvider 会不会挡住 vendor:publish）的答案就在
-     * 这里：provider 进的是 deferred 清单，而 ConsoleKernel::bootstrap() 会主动
-     * loadDeferredProviders()，所以 artisan 场景下它照样被加载并 boot —— 下面的
-     * 发布测试直接验证最终效果，这条验证机制本身。
+     * 非 deferred 的 provider 在 RegisterProviders 阶段就执行 register()，因此包内
+     * 默认配置在 boot 之前就已合并进 config 仓库 —— 无需先解析任何 hashids 服务，
+     * 直接 config('hashids') 就能拿到默认值（HTTP 请求路径同样成立）。
      */
-    public function test_provider_is_deferred_and_resolves_lazily(): void
+    public function test_provider_is_eager_and_config_is_merged_before_any_service_resolution(): void
     {
         $provider = new HashidsServiceProvider($this->app);
 
-        $this->assertEqualsCanonicalizing([
-            HashidsFactory::class,
-            HashidsManager::class,
-            'hashids',
-            'hashids.factory',
-            'hashids.connection',
-            HashidsClient::class,
-        ], $provider->provides(), 'provides() 的内容变了 —— deferred 清单与 vinkla 对齐都依赖它');
+        $this->assertNotInstanceOf(
+            \Illuminate\Contracts\Support\DeferrableProvider::class,
+            $provider,
+            'provider 不应再是 deferred —— 那会让配置合并拖到首次解析服务时'
+        );
 
-        // 抓拍点：容器认得这些服务（has → true，因为它们在 deferred 清单里），
-        // 但一个都还没注册（registered → false），provider 也还没加载。
-        $this->assertTrue($this->beforeBoot['has'], 'deferred 服务应让 has() 为真');
-        $this->assertTrue($this->beforeBoot['deferred'], '六个标识必须整体进 deferred 清单（ProviderRepository 按 provides() 建表）');
-        $this->assertFalse($this->beforeBoot['registered'], '此刻不该有任何绑定/别名 —— 否则说明 provider 是 eager 注册的');
-        $this->assertFalse($this->beforeBoot['loaded'], '此刻 provider 不该已被加载 —— 否则「懒」是假的');
-
-        // 真懒解析：拿一个没跑过 console kernel 的 Application（= 真应用里 artisan
-        // 之外的请求生命周期），把 provider 按 ProviderRepository 的做法放进
-        // deferred 清单，不预先 resolve 任何东西，直接取绑定。
-        $app = new Application();
-        $app->instance('config', new Repository(['hashids' => require dirname(__DIR__, 3) . '/config/hashids.php']));
-        $app->addDeferredServices(array_fill_keys($provider->provides(), HashidsServiceProvider::class));
-
-        $this->assertTrue($app->isDeferredService('hashids'));
-        $this->assertFalse($app->isAlias('hashids'), '取之前不该已注册');
-
-        $hash = $app->make('hashids')->encode(12345);
-
-        $this->assertTrue($app->providerIsLoaded(HashidsServiceProvider::class), '取绑定应触发 deferred provider 加载');
-        $this->assertTrue($app->isAlias('hashids'), '取绑定应触发 register()，别名随之建立');
-        $this->assertSame([12345], $app->make('hashids.connection')->decode($hash));
-
-        // 跑完 setUp 后（console kernel 已 bootstrap）provider 必然已加载。
-        $this->assertTrue($this->app->providerIsLoaded(HashidsServiceProvider::class));
+        // 抓拍点：provider 已加载并注册，配置已合并，且不在 deferred 清单里。
+        $this->assertFalse($this->beforeBoot['deferred'], 'provider 不该进 deferred 清单');
+        $this->assertTrue($this->beforeBoot['registered'], 'register() 应在 boot 之前跑完');
+        $this->assertTrue($this->beforeBoot['loaded'], 'provider 应在 boot 之前已加载');
+        $this->assertIsArray($this->beforeBoot['config'], '包内默认配置应在 boot 之前已合并');
+        $this->assertSame('main', $this->beforeBoot['config']['default']);
+        $this->assertArrayHasKey('connections', $this->beforeBoot['config']);
     }
 
     /**
-     * 负责人误判过的那条：DeferrableProvider 不会让
-     * `vendor:publish --tag=hashids-config` 失效。
+     * vendor:publish 的标签必须可用，且产物落到真实文件。
      *
      * 断言落到真实产物：文件写到 config_path()、内容与包内模板逐字节一致。
      */
