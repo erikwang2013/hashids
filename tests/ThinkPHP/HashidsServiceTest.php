@@ -15,7 +15,7 @@ require_once __DIR__ . '/../Support/FrameworkStubs.php';
 
 final class HashidsServiceTest extends TestCase
 {
-    public function test_register_binds_factory_manager_alias_and_client(): void
+    public function test_register_binds_manager_alias_and_client(): void
     {
         $this->skipIfRealFramework();
         $app = $this->makeApp([
@@ -25,7 +25,7 @@ final class HashidsServiceTest extends TestCase
 
         (new HashidsService($app))->register();
 
-        self::assertSame(HashidsFactory::class, $app->bound[HashidsFactory::class]);
+        self::assertArrayNotHasKey(HashidsFactory::class, $app->bound);
         self::assertArrayHasKey(HashidsManager::class, $app->bound);
         self::assertArrayHasKey('hashids', $app->bound);
         self::assertArrayHasKey(HashidsClient::class, $app->bound);

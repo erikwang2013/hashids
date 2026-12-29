@@ -42,6 +42,13 @@ final class HashidsFactory
             }
         }
 
+        if (!is_int($length) && !(is_string($length) && ctype_digit($length))) {
+            throw new \InvalidArgumentException(sprintf(
+                'Hashids config "length" must be an integer or a digit string, got %s.',
+                get_debug_type($length)
+            ));
+        }
+
         if ($alphabet !== '' && $alphabet !== null) {
             return new Hashids((string) $salt, (int) $length, (string) $alphabet);
         }

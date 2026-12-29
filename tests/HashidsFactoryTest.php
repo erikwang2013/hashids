@@ -126,6 +126,21 @@ final class HashidsFactoryTest extends TestCase
         }
     }
 
+    public function test_make_rejects_non_numeric_or_non_integer_length(): void
+    {
+        $factory = new HashidsFactory();
+
+        foreach (['eight', '8px', '', 6.5, true] as $badLength) {
+            try {
+                $factory->make(['salt' => 's', 'length' => $badLength]);
+                self::fail('Expected InvalidArgumentException for length ' . var_export($badLength, true));
+            } catch (\InvalidArgumentException $e) {
+                self::assertStringContainsString('"length"', $e->getMessage());
+                self::assertStringContainsString('integer or a digit string', $e->getMessage());
+            }
+        }
+    }
+
     public function test_same_config_produces_deterministic_hashes(): void
     {
         $factory = new HashidsFactory();

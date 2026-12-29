@@ -89,7 +89,7 @@ hashids/
 │   ├── architecture.svg                       # Diagram desain arsitektur
 │   ├── features.svg                           # Diagram desain fitur
 │   └── lifecycle.svg                          # Diagram siklus hidup
-├── .github/workflows/release.yml              # Otomatis membuat tag dan release setelah push ke main
+├── .github/workflows/release.yml              # Otomatis membuat tag dan release setelah Tests lulus di main
 ├── composer.json
 └── phpunit.xml.dist
 ```
@@ -152,7 +152,7 @@ composer require erikwang2013/hashids
 Sama dengan `config/hashids.php` di repositori:
 
 - `default`: nama koneksi default (misalnya `main`).
-- `connections`: nama koneksi => `salt`, `length`, opsional `alphabet`.
+- `connections`: nama koneksi => `salt`, `length`, opsional `alphabet`. `length` harus berupa integer atau string angka (mis. `'8'`); nilai lain melempar `InvalidArgumentException`.
 
 > **Hyperf** path file konfigurasinya berbeda (`config/autoload/hashids.php`), tetapi strukturnya sama; lihat bagian Hyperf di bawah.
 >

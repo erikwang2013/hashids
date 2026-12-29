@@ -1,12 +1,12 @@
 name: Auto Release
 
-# 推送 main 后自动打 tag 并发 release。
+# main 上的 Tests 工作流成功后，自动打 tag 并发 release。
 #
 # 版本递增按「自上一个 tag 以来的提交信息」决定，多提交取最高一级：
 #
 #   major  标题形如 `feat!:` / `fix(scope)!:`，或标题含「破坏性 / 不兼容」，
 #          或提交正文某行行首为 `BREAKING CHANGE:` / `BREAKING-CHANGE:`
-#   minor  标题形如 `feat:` / `feat(scope):`，或标题含「新增 / 新功能 / 特性」
+#   minor  标题以 `feat:` / `feat(scope):` 开头，或以「新增 / 新功能 / 特性」开头
 #   patch  其余一律 patch（fix / 修复 / 更新 / 移除 / 文档 / 杂项…）
 #
 # 例：`新增多连接支持` → v1.2.0 ｜ `修复默认连接回退` → v1.1.1 ｜ `feat!: 移除 PHP 8.0` → v2.0.0
@@ -15,8 +15,9 @@ name: Auto Release
 # 否则一条「讨论递增规则本身」的提交（正文里提到那些关键词）会被误判成破坏性变更。
 
 on:
-  push:
-    branches: [main]
+  workflow_run:
+    workflows: [Tests]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -28,11 +29,17 @@ concurrency:
 
 jobs:
   release:
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.sha || github.event.workflow_run.head_sha }}
           fetch-depth: 0
 
       - name: Check existing tag on HEAD
@@ -63,8 +70,8 @@ jobs:
                || grep -qE '破坏性|不兼容' <<< "$subjects" \
                || grep -qE '^BREAKING[ -]CHANGE:' <<< "$body"; then
               major=$((major + 1)); minor=0; patch=0
-            elif grep -qE '(^|[[:space:]])(feat|feature)(\([^)]*\))?:' <<< "$subjects" \
-                 || grep -qE '新增|新功能|特性' <<< "$subjects"; then
+            elif grep -qE '^(feat|feature)(\([^)]*\))?:' <<< "$subjects" \
+                 || grep -qE '^(新增|新功能|特性)' <<< "$subjects"; then
               minor=$((minor + 1)); patch=0
             else
               patch=$((patch + 1))

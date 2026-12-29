@@ -89,7 +89,7 @@ hashids/
 │   ├── architecture.svg                       # architecture diagram
 │   ├── features.svg                           # feature design diagram
 │   └── lifecycle.svg                          # lifecycle diagram
-├── .github/workflows/release.yml              # auto tag + release on push to main
+├── .github/workflows/release.yml              # auto tag + release after Tests pass on main
 ├── composer.json
 └── phpunit.xml.dist
 ```
@@ -152,7 +152,7 @@ composer require erikwang2013/hashids
 Identical to the repository's `config/hashids.php`:
 
 - `default`: the default connection name (e.g. `main`).
-- `connections`: connection name => `salt`, `length`, optional `alphabet`.
+- `connections`: connection name => `salt`, `length`, optional `alphabet`. `length` must be an integer or a digit string (e.g. `'8'`); anything else throws `InvalidArgumentException`.
 
 > **Hyperf**'s config file lives at a different path (`config/autoload/hashids.php`), but the structure is the same; see the Hyperf section below.
 >

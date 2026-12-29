@@ -89,7 +89,7 @@ hashids/
 │   ├── architecture.svg                       # مخطط تصميم البنية
 │   ├── features.svg                           # مخطط تصميم المزايا
 │   └── lifecycle.svg                          # مخطط دورة الحياة
-├── .github/workflows/release.yml              # وسم تلقائي وإصدار بعد الدفع إلى main
+├── .github/workflows/release.yml              # وسم تلقائي وإصدار بعد نجاح Tests على main
 ├── composer.json
 └── phpunit.xml.dist
 ```
@@ -152,7 +152,7 @@ composer require erikwang2013/hashids
 يُطابق الملف `config/hashids.php` في المستودع:
 
 - `default`: اسم الاتصال الافتراضي (مثل `main`).
-- `connections`: اسم الاتصال => `salt` و`length` و`alphabet` اختياريًا.
+- `connections`: اسم الاتصال => `salt` و`length` و`alphabet` اختياريًا. يجب أن يكون `length` عددًا صحيحًا أو سلسلة أرقام (مثل `'8'`)، وإلا يُرمى `InvalidArgumentException`.
 
 > مسار ملف الإعدادات في **Hyperf** مختلف (`config/autoload/hashids.php`)، لكن البنية واحدة، انظر قسم Hyperf أدناه.
 >

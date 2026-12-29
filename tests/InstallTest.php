@@ -132,6 +132,17 @@ final class InstallTest extends TestCase
         self::assertContains($this->base . '/config/plugin/erikwang2013/hashids', StubState::$removed);
     }
 
+    public function test_uninstall_removes_dangling_symlink_plugin_path(): void
+    {
+        $path = $this->base . '/config/plugin/erikwang2013/hashids';
+        mkdir(dirname($path), 0755, true);
+        symlink($this->base . '/missing-target', $path);
+
+        Install::uninstall();
+
+        self::assertFalse(is_link($path));
+    }
+
     private function removeDir(string $dir): void
     {
         if (!is_dir($dir)) {
